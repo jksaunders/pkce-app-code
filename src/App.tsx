@@ -1,35 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect } from "react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const params = new URLSearchParams(window.location.search);
+  const appCode = params.get("app_code");
+
+  useEffect(() => {
+    if (appCode) {
+      navigator.clipboard.writeText(appCode);
+    }
+  }, [appCode]);
+
+  const copyAppCode = () => {
+    if (appCode) {
+      navigator.clipboard.writeText(appCode);
+    }
+  };
+
+  if (!appCode) {
+    return (
+      <div>
+        <h3>Something went wrong</h3>
+        <div>
+          <p>
+            The `app_code` parameter was not found in the URL. Please try again.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <>
+    <div>
+      <h3>Successfully authenticated!</h3>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <button onClick={copyAppCode}>Copy code</button>
+        <div style={{ marginTop: "4px", fontSize: "12px" }}>
+          Return to the app to continue.
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
